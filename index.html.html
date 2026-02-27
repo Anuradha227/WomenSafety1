@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women Safety Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffe6f2,#fff0f5);
+overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+background:rgba(214,51,132,0.95);
+padding:15px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-weight:600;
+padding:8px 15px;
+border-radius:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+nav a:hover{
+background:white;
+color:#d63384;
+}
+
+/* SECTIONS */
+section{
+display:none;
+padding:80px 20px;
+text-align:center;
+}
+
+.active{
+display:block;
+}
+
+/* HERO */
+.hero{
+padding:120px 20px;
+background:linear-gradient(to right,#ff4d6d,#d63384);
+color:white;
+}
+
+.hero h1{
+font-size:45px;
+margin-bottom:20px;
+}
+
+/* BUTTONS */
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.primary-btn{
+background:white;
+color:#d63384;
+}
+
+.primary-btn:hover{
+background:#ffd6e8;
+}
+
+.sos{
+background:red;
+color:white;
+border-radius:50%;
+width:140px;
+height:140px;
+font-size:18px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* CARDS */
+.card-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
+width:300px;
+text-align:left;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+/* FORM */
+input, textarea{
+width:90%;
+padding:12px;
+margin:12px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+/* FOOTER */
+footer{
+background:#d63384;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.card-container{flex-direction:column; align-items:center;}
+.hero h1{font-size:30px;}
+}
+</style>
+
+<script>
+function showSection(id){
+document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+/* SHARE LOCATION */
+function shareLocation(){
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(function(pos){
+let locationURL="https://www.google.com/maps?q="+pos.coords.latitude+","+pos.coords.longitude;
+let message="🚨 I need help! My live location: "+locationURL;
+
+window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+window.open("https://t.me/share/url?url="+encodeURIComponent(locationURL)+"&text="+encodeURIComponent(message),"_blank");
+window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(message),"_blank");
+});
+}
+}
+
+/* WHATSAPP SOS */
+function sendWhatsAppSOS(){
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(function(pos){
+let locationURL="https://www.google.com/maps?q="+pos.coords.latitude+","+pos.coords.longitude;
+let message="🚨 Emergency! I need help! My location: "+locationURL;
+window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+});
+}
+}
+
+function triggerSOS(){
+sendWhatsAppSOS();
+alert("SOS Alert Sent!");
+}
+
+function submitForm(e){
+e.preventDefault();
+alert("Report Submitted Successfully!");
+}
+</script>
+</head>
+
+<body>
+
+<nav>
+<a onclick="showSection('home')">Home</a>
+<a onclick="showSection('tips')">Safety Tips</a>
+<a onclick="showSection('emergency')">Emergency</a>
+<a onclick="showSection('ngos')">NGOs</a>
+<a onclick="showSection('report')">Report</a>
+<a onclick="showSection('support')">Support</a>
+<a onclick="showSection('hospitals')">Hospitals</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="hero">
+<h1>Women Safety Portal</h1>
+<p>Your Safety is Our Priority 💜</p>
+<button class="primary-btn" onclick="showSection('emergency')">Get Emergency Help</button>
+</div>
+</section>
+
+<!-- SAFETY TIPS -->
+<section id="tips">
+<h2 style="color:#d63384;">Safety Tips</h2>
+
+<div class="card-container">
+
+<div class="card">
+<h3>👤 Personal Safety</h3>
+<ul>
+<li>Trust your instincts at all times.</li>
+<li>Share live location with trusted person.</li>
+<li>Keep emergency numbers on speed dial.</li>
+<li>Avoid dark and isolated areas.</li>
+<li>Carry a small safety alarm or pepper spray.</li>
+<li>Walk confidently and stay alert.</li>
+<li>Avoid using phone while walking alone.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🌐 Online Safety</h3>
+<ul>
+<li>Use strong and unique passwords.</li>
+<li>Enable 2-step verification.</li>
+<li>Never share OTP or banking details.</li>
+<li>Avoid clicking unknown links.</li>
+<li>Report cybercrime at 1930.</li>
+<li>Keep social media accounts private.</li>
+<li>Do not share personal information publicly.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🚕 Travel Safety</h3>
+<ul>
+<li>Share cab details with family/friends.</li>
+<li>Verify vehicle number before entering.</li>
+<li>Sit in the back seat when alone.</li>
+<li>Track route on your own GPS.</li>
+<li>Avoid accepting rides from strangers.</li>
+<li>Use trusted transport apps only.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🏠 Home Safety</h3>
+<ul>
+<li>Always lock doors and windows properly.</li>
+<li>Install CCTV cameras if possible.</li>
+<li>Do not open door to unknown people.</li>
+<li>Keep emergency contacts visible at home.</li>
+<li>Inform neighbors if living alone.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🏫 Workplace Safety</h3>
+<ul>
+<li>Report harassment immediately.</li>
+<li>Know your company POSH policy.</li>
+<li>Keep evidence of inappropriate behavior.</li>
+<li>Avoid staying late alone at office.</li>
+<li>Share concerns with HR department.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🧠 Mental & Emotional Safety</h3>
+<ul>
+<li>Talk to someone you trust.</li>
+<li>Seek professional counseling if needed.</li>
+<li>Do not ignore signs of abuse.</li>
+<li>Know that asking for help is strength.</li>
+<li>Call 181 for emotional support.</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- EMERGENCY -->
+<section id="emergency">
+<h2 style="color:#d63384;">Emergency Assistance</h2>
+<div class="card-container">
+
+<div class="card" style="text-align:center;">
+<h3>🚔 Police</h3>
+<a href="tel:100"><button class="primary-btn">Call 100</button></a>
+</div>
+
+<div class="card" style="text-align:center;">
+<h3>🚑 Medical</h3>
+<a href="tel:102"><button class="primary-btn">Call 102</button></a>
+</div>
+
+<div class="card" style="text-align:center;">
+<h3>📍 Share Location</h3>
+<button class="primary-btn" onclick="shareLocation()">Share Now</button>
+</div>
+
+<div class="card" style="text-align:center;">
+<h3>💬 WhatsApp SOS</h3>
+<button class="primary-btn" onclick="sendWhatsAppSOS()">Send Alert</button>
+</div>
+
+</div>
+<br><br>
+<button class="sos" onclick="triggerSOS()">SOS</button>
+</section>
+
+<section id="ngos">
+<h2 style="color:#d63384; font-size:36px;">Women Support NGOs</h2>
+<p style="margin-top:10px; color:#555;">Directly contact trusted NGOs for help and support.</p>
+
+<div class="card-container">
+
+<div class="card">
+<h3>1️⃣ National Commission for Women (NCW)</h3>
+<p><b>Location:</b> New Delhi, India</p>
+<p><b>Helpline:</b> 7827170170</p>
+<br>
+<a href="tel:7827170170">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<div class="card">
+<h3>2️⃣ Jagori</h3>
+<p><b>Location:</b> Delhi, India</p>
+<p><b>Helpline:</b> +91 11 26692700</p>
+<br>
+<a href="tel:+911126692700">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<div class="card">
+<h3>3️⃣ Majlis Legal Centre</h3>
+<p><b>Location:</b> Mumbai, Maharashtra</p>
+<p><b>Helpline:</b> +91 22 26661252</p>
+<br>
+<a href="tel:+912226661252">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<div class="card">
+<h3>4️⃣ Breakthrough India</h3>
+<p><b>Location:</b> New Delhi</p>
+<p><b>Helpline:</b> +91 11 41666101</p>
+<br>
+<a href="tel:+911141666101">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<div class="card">
+<h3>5️⃣ Sakshi</h3>
+<p><b>Location:</b> New Delhi</p>
+<p><b>Helpline:</b> +91 11 25615185</p>
+<br>
+<a href="tel:+911125615185">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<div class="card">
+<h3>6️⃣ Shakti Shalini</h3>
+<p><b>Location:</b> Delhi</p>
+<p><b>Helpline:</b> 10920</p>
+<br>
+<a href="tel:10920">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<div class="card">
+<h3>7️⃣ SEWA</h3>
+<p><b>Location:</b> Ahmedabad, Gujarat</p>
+<p><b>Helpline:</b> +91 79 25506444</p>
+<br>
+<a href="tel:+917925506444">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<div class="card">
+<h3>8️⃣ Apne Aap Women Worldwide</h3>
+<p><b>Location:</b> Kolkata, West Bengal</p>
+<p><b>Helpline:</b> +91 33 24548822</p>
+<br>
+<a href="tel:+913324548822">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<div class="card">
+<h3>9️⃣ Vimochana</h3>
+<p><b>Location:</b> Bengaluru, Karnataka</p>
+<p><b>Helpline:</b> +91 80 25492781</p>
+<br>
+<a href="tel:+918025492781">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<div class="card">
+<h3>🔟 Snehi</h3>
+<p><b>Location:</b> New Delhi</p>
+<p><b>Helpline:</b> 24x7 Emotional Support</p>
+<br>
+<a href="tel:919999666555">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+</div>
+</section>
+
+<!-- REPORT PAGE -->
+<section id="report">
+<h2 style="color:#d63384; font-size:36px;">Incident Report Form</h2>
+<p style="color:#555;">Please provide complete details about the incident.</p>
+
+<div class="card" style="max-width:800px; margin:40px auto; text-align:left;">
+
+<form id="incidentForm" onsubmit="submitReport(event)" enctype="multipart/form-data">
+
+<h3 style="color:#d63384;">👤 Victim Details</h3>
+
+<label>Full Name</label>
+<input type="text" required placeholder="Enter victim full name">
+
+<label>Age</label>
+<input type="number" required placeholder="Enter age">
+
+<label>Contact Number</label>
+<input type="tel" required placeholder="Enter phone number">
+
+<label>Email</label>
+<input type="email" placeholder="Enter email address">
+
+<label>Address</label>
+<textarea rows="2" required placeholder="Enter residential address"></textarea>
+
+<hr style="margin:20px 0;">
+
+<h3 style="color:#d63384;">⚠ Incident Details</h3>
+
+<label>Type of Incident</label>
+<select required style="width:100%; padding:10px; margin:10px 0;">
+<option value="">Select Incident Type</option>
+<option>Domestic Violence</option>
+<option>Harassment</option>
+<option>Stalking</option>
+<option>Cyber Crime</option>
+<option>Physical Assault</option>
+<option>Other</option>
+</select>
+
+<label>Date of Incident</label>
+<input type="date" required>
+
+<label>Time of Incident</label>
+<input type="time" required>
+
+<label>Location of Incident</label>
+<input type="text" required placeholder="Enter incident location">
+
+<label>Description</label>
+<textarea rows="4" required placeholder="Describe the incident in detail"></textarea>
+
+<hr style="margin:20px 0;">
+
+<h3 style="color:#d63384;">👥 Accused Details (If Known)</h3>
+
+<label>Accused Name</label>
+<input type="text" placeholder="Enter accused name">
+
+<label>Relationship with Victim</label>
+<input type="text" placeholder="e.g. Neighbor, Colleague">
+
+<label>Accused Contact (If Known)</label>
+<input type="text" placeholder="Phone or other details">
+
+<hr style="margin:20px 0;">
+
+<h3 style="color:#d63384;">📎 Upload Evidence</h3>
+
+<label>Upload Photo / Video / Document</label>
+<input type="file" accept=".jpg,.jpeg,.png,.mp4,.pdf,.doc,.docx" multiple>
+
+<br><br>
+
+<button type="submit" class="primary-btn" style="width:100%;">Submit Report</button>
+
+</form>
+</div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support">
+<h2 style="color:#d63384; font-size:36px;">Emergency Support Helplines</h2>
+<p style="margin-top:10px; color:#555;">Instantly connect with national emergency helplines for immediate assistance.</p>
+
+<div class="card-container">
+
+<!-- Women Helpline -->
+<div class="card" style="text-align:center;">
+<h3>👩 Women Helpline</h3>
+<p><b>Number:</b> 181</p>
+<p>24x7 support for women facing violence, harassment, or emotional distress.</p>
+<br>
+<a href="tel:181">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<!-- Police -->
+<div class="card" style="text-align:center;">
+<h3>🚔 Police Emergency</h3>
+<p><b>Number:</b> 100</p>
+<p>Immediate police assistance for crime, danger, or emergency situations.</p>
+<br>
+<a href="tel:100">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<!-- Ambulance -->
+<div class="card" style="text-align:center;">
+<h3>🚑 Ambulance</h3>
+<p><b>Number:</b> 108</p>
+<p>Emergency medical support and ambulance services available 24x7.</p>
+<br>
+<a href="tel:108">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+<!-- Cyber Crime -->
+<div class="card" style="text-align:center;">
+<h3>💻 Cyber Crime Helpline</h3>
+<p><b>Number:</b> 1930</p>
+<p>Report online fraud, cyber harassment, hacking, and digital crimes.</p>
+<br>
+<a href="tel:1930">
+<button class="primary-btn">Call Now</button>
+</a>
+</div>
+
+</div>
+</section>
+
+<!-- HOSPITALS -->
+<section id="hospitals">
+<h2 style="color:#d63384; font-size:36px;">Emergency Hospitals</h2>
+<p style="margin-top:10px; color:#555;">Quick access to major hospitals for emergency support.</p>
+
+<div class="card-container">
+
+<div class="card">
+<h3>1️⃣ KEM Hospital</h3>
+<p><b>Location:</b> Pune, Maharashtra</p>
+<p><b>Contact:</b> 020-26125600</p>
+<br>
+<a href="tel:02026125600">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/KEM+Hospital+Pune" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+<div class="card">
+<h3>2️⃣ Sassoon General Hospital</h3>
+<p><b>Location:</b> Pune, Maharashtra</p>
+<p><b>Contact:</b> 020-26128000</p>
+<br>
+<a href="tel:02026128000">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/Sassoon+Hospital+Pune" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+<div class="card">
+<h3>3️⃣ Apollo Hospital</h3>
+<p><b>Location:</b> Mumbai, Maharashtra</p>
+<p><b>Contact:</b> 1066</p>
+<br>
+<a href="tel:1066">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/Apollo+Hospital+Mumbai" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+<div class="card">
+<h3>4️⃣ Ruby Hall Clinic</h3>
+<p><b>Location:</b> Pune, Maharashtra</p>
+<p><b>Contact:</b> 020-66455100</p>
+<br>
+<a href="tel:02066455100">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/Ruby+Hall+Clinic+Pune" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+<div class="card">
+<h3>5️⃣ AIIMS Delhi</h3>
+<p><b>Location:</b> New Delhi</p>
+<p><b>Contact:</b> 011-26588500</p>
+<br>
+<a href="tel:01126588500">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/AIIMS+Delhi" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+<div class="card">
+<h3>6️⃣ Fortis Hospital</h3>
+<p><b>Location:</b> Bengaluru, Karnataka</p>
+<p><b>Contact:</b> 080-66214444</p>
+<br>
+<a href="tel:08066214444">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/Fortis+Hospital+Bangalore" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+<div class="card">
+<h3>7️⃣ Kokilaben Hospital</h3>
+<p><b>Location:</b> Mumbai, Maharashtra</p>
+<p><b>Contact:</b> 022-42696969</p>
+<br>
+<a href="tel:02242696969">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/Kokilaben+Hospital+Mumbai" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+<div class="card">
+<h3>8️⃣ Manipal Hospital</h3>
+<p><b>Location:</b> Pune, Maharashtra</p>
+<p><b>Contact:</b> 020-68138888</p>
+<br>
+<a href="tel:02068138888">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/Manipal+Hospital+Pune" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+<div class="card">
+<h3>9️⃣ Lilavati Hospital</h3>
+<p><b>Location:</b> Mumbai, Maharashtra</p>
+<p><b>Contact:</b> 022-26751000</p>
+<br>
+<a href="tel:02226751000">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/Lilavati+Hospital+Mumbai" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+<div class="card">
+<h3>🔟 Hinduja Hospital</h3>
+<p><b>Location:</b> Mumbai, Maharashtra</p>
+<p><b>Contact:</b> 022-24452222</p>
+<br>
+<a href="tel:02224452222">
+<button class="primary-btn">Call Now</button>
+</a>
+<a href="https://www.google.com/maps/search/Hinduja+Hospital+Mumbai" target="_blank">
+<button class="primary-btn">Get Directions</button>
+</a>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Women Safety Portal | Empowering Women 💜
+</footer>
+
+</body>
+</html>
